@@ -76,7 +76,7 @@
   .clients .sub{color:var(--muted);margin-bottom:44px}
   .logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
   .logo{background:var(--ink);aspect-ratio:3/2;display:grid;place-items:center;padding:22px;position:relative}
-  .logo img{max-height:56px;width:auto;filter:grayscale(1) brightness(2);opacity:.85;position:relative;z-index:1}
+  .logo img{max-height:88px;max-width:85%;width:auto;border-radius:12px;position:relative;z-index:1}
   .logo span{font-weight:900;font-size:1.15rem;color:#d8d2ca;letter-spacing:.5px}
   .logo img + span{display:none}
 
@@ -91,7 +91,8 @@
   .brandrow{display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
   .brandrow .bl{height:44px;min-width:44px;display:flex;align-items:center}
   .brandrow .bl img{height:44px;width:auto}
-  .brandrow .bl span{font-weight:900;font-size:1.5rem}
+  .brandrow .bl span{display:none}
+  .brandrow:not(:has(img)){display:none}
   .brandrow .x{color:var(--accent);font-family:'Aref Ruqaa',serif;font-size:2rem;line-height:1}
   .project h3{font-size:1.45rem;font-weight:900;line-height:1.4}
   .project .role{font-size:.95rem;color:var(--accent);font-weight:700;margin:4px 0 16px}
