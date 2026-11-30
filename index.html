@@ -138,6 +138,26 @@
     body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
 </style>
+<script>
+  /* يجرب أكثر من مكان وامتداد للصورة: داخل مجلد images أو في الريبو مباشرة، و jpg / JPG / jpeg / png */
+  function imgFallback(img){
+    if(!img.dataset.tries){
+      const orig = img.getAttribute('src');
+      const folder = orig.slice(0, orig.lastIndexOf('/') + 1);
+      const name = orig.slice(orig.lastIndexOf('/') + 1);
+      const base = name.slice(0, name.lastIndexOf('.'));
+      const exts = ['.jpg','.JPG','.jpeg','.JPEG','.png','.PNG','.webp'];
+      const bases = [base];
+      const list = [];
+      [folder, ''].forEach(f => bases.forEach(b => exts.forEach(e => { const c = f + b + e; if (c !== orig && !list.includes(c)) list.push(c); })));
+      img.dataset.tries = JSON.stringify(list);
+    }
+    const list = JSON.parse(img.dataset.tries);
+    if(!list.length){ img.remove(); return; }
+    img.src = list.shift();
+    img.dataset.tries = JSON.stringify(list);
+  }
+</script>
 </head>
 <body>
 
@@ -146,7 +166,7 @@
   <div class="sig r">إسماعيل<br>مجرشي</div>
   <div class="sig l">Ismail<br>Mjrashi</div>
   <div class="frame">
-    <div class="ph" data-file="images/portfolio/cover.jpg"><img src="images/portfolio/cover.jpg" alt="" onerror="this.remove()"></div>
+    <div class="ph" data-file="images/portfolio/cover.jpg"><img src="images/portfolio/cover.jpg" alt="" onerror="imgFallback(this)"></div>
   </div>
   <h1>بورتفوليو</h1>
   <div class="year">2026</div>
@@ -174,7 +194,7 @@
 
     <div>
       <div class="who">
-        <div class="ph" data-file="images/portfolio/me.jpg"><img src="images/portfolio/me.jpg" alt="" onerror="this.remove()"></div>
+        <div class="ph" data-file="images/portfolio/me.jpg"><img src="images/portfolio/me.jpg" alt="" onerror="imgFallback(this)"></div>
         <div class="en">WHO AM I?</div>
         <div class="q">من أنا؟</div>
       </div>
@@ -201,13 +221,13 @@
     <p class="sub">مقاهي وحلويات وعلامات تجارية وثقت بشغلي</p>
     <div class="logos">
       <!-- ضع شعار كل عميل في images/logos/ بنفس الاسم (PNG بخلفية شفافة). لو ما فيه شعار يظهر الاسم مكتوب -->
-      <div class="logo"><img src="images/logos/delice.png" alt="Délice" onerror="this.remove()"><span>Délice</span></div>
-      <div class="logo"><img src="images/logos/speranza.png" alt="Speranza" onerror="this.remove()"><span>Speranza</span></div>
-      <div class="logo"><img src="images/logos/cookielab.png" alt="Cookie Lab" onerror="this.remove()"><span>Cookie Lab</span></div>
-      <div class="logo"><img src="images/logos/wokster.png" alt="Wokster" onerror="this.remove()"><span>Wokster</span></div>
-      <div class="logo"><img src="images/logos/milio.png" alt="Milio Bakery" onerror="this.remove()"><span>Milio Bakery</span></div>
-      <div class="logo"><img src="images/logos/shadawi.png" alt="Shadawi Café" onerror="this.remove()"><span>Shadawi Café</span></div>
-      <div class="logo"><img src="images/logos/client6.png" alt="" onerror="this.remove()"><span>+ عميل</span></div>
+      <div class="logo"><img src="images/logos/delice.png" alt="Délice" onerror="imgFallback(this)"><span>Délice</span></div>
+      <div class="logo"><img src="images/logos/speranza.png" alt="Speranza" onerror="imgFallback(this)"><span>Speranza</span></div>
+      <div class="logo"><img src="images/logos/cookielab.png" alt="Cookie Lab" onerror="imgFallback(this)"><span>Cookie Lab</span></div>
+      <div class="logo"><img src="images/logos/wokster.png" alt="Wokster" onerror="imgFallback(this)"><span>Wokster</span></div>
+      <div class="logo"><img src="images/logos/milio.png" alt="Milio Bakery" onerror="imgFallback(this)"><span>Milio Bakery</span></div>
+      <div class="logo"><img src="images/logos/shadawi.png" alt="Shadawi Café" onerror="imgFallback(this)"><span>Shadawi Café</span></div>
+      <div class="logo"><img src="images/logos/client6.png" alt="" onerror="imgFallback(this)"><span>+ عميل</span></div>
     </div>
   </div>
 </section>
@@ -225,7 +245,7 @@
     <div class="top">
       <div>
         <div class="brandrow">
-          <div class="bl"><img src="images/logos/delice.png" alt="" onerror="this.remove()"><span>Délice</span></div>
+          <div class="bl"><img src="images/logos/delice.png" alt="" onerror="imgFallback(this)"><span>Délice</span></div>
         </div>
         <h3>Délice — حلويات ومقهى فرنسي، جدة</h3>
         <div class="role">تصوير · صناعة محتوى · تطوير الحساب</div>
@@ -233,12 +253,12 @@
         <p>في 2026 بنيت له خطة محتوى شهرية متدرّجة: تبدأ بالتعريف بالمكان والمنتجات، بعدها جودة المعجنات والمطبخ، ثم القهوة، وتنتهي بسيناريوهات إعلانية لمنتجات ومناسبات معيّنة. كل هذا بهوية بصرية فاخرة باللونين العنابي والبيج.</p>
         <div class="tags"><span>تصوير منتجات</span><span>ريلز</span><span>خطة محتوى</span><span>هوية بصرية</span></div>
       </div>
-      <div class="ph hero" data-file="images/portfolio/delice-hero.jpg"><img src="images/portfolio/delice-hero.jpg" alt="" onerror="this.remove()"></div>
+      <div class="ph hero" data-file="images/portfolio/delice-hero.jpg"><img src="images/portfolio/delice-hero.jpg" alt="" onerror="imgFallback(this)"></div>
     </div>
     <div class="thumbs">
-      <div class="ph" data-file="images/portfolio/delice-1.jpg"><img src="images/portfolio/delice-1.jpg" alt="" onerror="this.remove()"></div>
-      <div class="ph" data-file="images/portfolio/delice-2.jpg"><img src="images/portfolio/delice-2.jpg" alt="" onerror="this.remove()"></div>
-      <div class="ph" data-file="images/portfolio/delice-3.jpg"><img src="images/portfolio/delice-3.jpg" alt="" onerror="this.remove()"></div>
+      <div class="ph" data-file="images/portfolio/delice-1.jpg"><img src="images/portfolio/delice-1.jpg" alt="" onerror="imgFallback(this)"></div>
+      <div class="ph" data-file="images/portfolio/delice-2.jpg"><img src="images/portfolio/delice-2.jpg" alt="" onerror="imgFallback(this)"></div>
+      <div class="ph" data-file="images/portfolio/delice-3.jpg"><img src="images/portfolio/delice-3.jpg" alt="" onerror="imgFallback(this)"></div>
     </div>
   </div>
 </section>
@@ -249,7 +269,7 @@
     <div class="top">
       <div>
         <div class="brandrow">
-          <div class="bl"><img src="images/logos/speranza.png" alt="" onerror="this.remove()"><span>Speranza</span></div>
+          <div class="bl"><img src="images/logos/speranza.png" alt="" onerror="imgFallback(this)"><span>Speranza</span></div>
         </div>
         <h3>Speranza café — خطة تصوير نوفمبر</h3>
         <div class="role">تخطيط · مود بورد · تصوير</div>
@@ -257,12 +277,12 @@
         <p>قبل يوم التصوير جهّزت مود بورد مرجعي وستوري بورد لكل قطعة، وجمعت اللقطات المتشابهة عشان تتصوّر في جلسة وحدة بدون تكرار. والنتيجة تصوير أسرع، ومحتوى متناسق من أول بوست لآخر ريل.</p>
         <div class="tags"><span>مود بورد</span><span>ستوري بورد</span><span>بوستات</span><span>ريلز</span></div>
       </div>
-      <div class="ph hero" data-file="images/portfolio/speranza-hero.jpg"><img src="images/portfolio/speranza-hero.jpg" alt="" onerror="this.remove()"></div>
+      <div class="ph hero" data-file="images/portfolio/speranza-hero.jpg"><img src="images/portfolio/speranza-hero.jpg" alt="" onerror="imgFallback(this)"></div>
     </div>
     <div class="thumbs">
-      <div class="ph" data-file="images/portfolio/speranza-1.jpg"><img src="images/portfolio/speranza-1.jpg" alt="" onerror="this.remove()"></div>
-      <div class="ph" data-file="images/portfolio/speranza-2.jpg"><img src="images/portfolio/speranza-2.jpg" alt="" onerror="this.remove()"></div>
-      <div class="ph" data-file="images/portfolio/speranza-3.jpg"><img src="images/portfolio/speranza-3.jpg" alt="" onerror="this.remove()"></div>
+      <div class="ph" data-file="images/portfolio/speranza-1.jpg"><img src="images/portfolio/speranza-1.jpg" alt="" onerror="imgFallback(this)"></div>
+      <div class="ph" data-file="images/portfolio/speranza-2.jpg"><img src="images/portfolio/speranza-2.jpg" alt="" onerror="imgFallback(this)"></div>
+      <div class="ph" data-file="images/portfolio/speranza-3.jpg"><img src="images/portfolio/speranza-3.jpg" alt="" onerror="imgFallback(this)"></div>
     </div>
   </div>
 </section>
@@ -273,7 +293,7 @@
     <div class="top">
       <div>
         <div class="brandrow">
-          <div class="bl"><img src="images/logos/cookielab.png" alt="" onerror="this.remove()"><span>Cookie Lab</span></div>
+          <div class="bl"><img src="images/logos/cookielab.png" alt="" onerror="imgFallback(this)"><span>Cookie Lab</span></div>
         </div>
         <h3>Cookie Lab</h3>
         <!-- عدّل نوع الشغل والوصف والتاقات -->
@@ -281,12 +301,12 @@
         <p>تصوير المنتجات والمكان وصناعة محتوى للحساب.</p>
         <div class="tags"><span>تصوير منتجات</span><span>ريلز</span></div>
       </div>
-      <div class="ph hero" data-file="images/portfolio/cookielab-hero.jpg"><img src="images/portfolio/cookielab-hero.jpg" alt="" onerror="this.remove()"></div>
+      <div class="ph hero" data-file="images/portfolio/cookielab-hero.jpg"><img src="images/portfolio/cookielab-hero.jpg" alt="" onerror="imgFallback(this)"></div>
     </div>
     <div class="thumbs">
-      <div class="ph" data-file="images/portfolio/cookielab-1.jpg"><img src="images/portfolio/cookielab-1.jpg" alt="" onerror="this.remove()"></div>
-      <div class="ph" data-file="images/portfolio/cookielab-2.jpg"><img src="images/portfolio/cookielab-2.jpg" alt="" onerror="this.remove()"></div>
-      <div class="ph" data-file="images/portfolio/cookielab-3.jpg"><img src="images/portfolio/cookielab-3.jpg" alt="" onerror="this.remove()"></div>
+      <div class="ph" data-file="images/portfolio/cookielab-1.jpg"><img src="images/portfolio/cookielab-1.jpg" alt="" onerror="imgFallback(this)"></div>
+      <div class="ph" data-file="images/portfolio/cookielab-2.jpg"><img src="images/portfolio/cookielab-2.jpg" alt="" onerror="imgFallback(this)"></div>
+      <div class="ph" data-file="images/portfolio/cookielab-3.jpg"><img src="images/portfolio/cookielab-3.jpg" alt="" onerror="imgFallback(this)"></div>
     </div>
   </div>
 </section>
@@ -297,7 +317,7 @@
     <div class="top">
       <div>
         <div class="brandrow">
-          <div class="bl"><img src="images/logos/wokster.png" alt="" onerror="this.remove()"><span>Wokster</span></div>
+          <div class="bl"><img src="images/logos/wokster.png" alt="" onerror="imgFallback(this)"><span>Wokster</span></div>
         </div>
         <h3>Wokster</h3>
         <!-- عدّل نوع الشغل والوصف والتاقات -->
@@ -305,12 +325,12 @@
         <p>تصوير المنتجات والمكان وصناعة محتوى للحساب.</p>
         <div class="tags"><span>تصوير منتجات</span><span>ريلز</span></div>
       </div>
-      <div class="ph hero" data-file="images/portfolio/wokster-hero.jpg"><img src="images/portfolio/wokster-hero.jpg" alt="" onerror="this.remove()"></div>
+      <div class="ph hero" data-file="images/portfolio/wokster-hero.jpg"><img src="images/portfolio/wokster-hero.jpg" alt="" onerror="imgFallback(this)"></div>
     </div>
     <div class="thumbs">
-      <div class="ph" data-file="images/portfolio/wokster-1.jpg"><img src="images/portfolio/wokster-1.jpg" alt="" onerror="this.remove()"></div>
-      <div class="ph" data-file="images/portfolio/wokster-2.jpg"><img src="images/portfolio/wokster-2.jpg" alt="" onerror="this.remove()"></div>
-      <div class="ph" data-file="images/portfolio/wokster-3.jpg"><img src="images/portfolio/wokster-3.jpg" alt="" onerror="this.remove()"></div>
+      <div class="ph" data-file="images/portfolio/wokster-1.jpg"><img src="images/portfolio/wokster-1.jpg" alt="" onerror="imgFallback(this)"></div>
+      <div class="ph" data-file="images/portfolio/wokster-2.jpg"><img src="images/portfolio/wokster-2.jpg" alt="" onerror="imgFallback(this)"></div>
+      <div class="ph" data-file="images/portfolio/wokster-3.jpg"><img src="images/portfolio/wokster-3.jpg" alt="" onerror="imgFallback(this)"></div>
     </div>
   </div>
 </section>
@@ -321,7 +341,7 @@
     <div class="top">
       <div>
         <div class="brandrow">
-          <div class="bl"><img src="images/logos/milio.png" alt="" onerror="this.remove()"><span>Milio Bakery</span></div>
+          <div class="bl"><img src="images/logos/milio.png" alt="" onerror="imgFallback(this)"><span>Milio Bakery</span></div>
         </div>
         <h3>Milio Bakery</h3>
         <!-- عدّل نوع الشغل والوصف والتاقات -->
@@ -329,12 +349,12 @@
         <p>تصوير المنتجات والمكان وصناعة محتوى للحساب.</p>
         <div class="tags"><span>تصوير منتجات</span><span>ريلز</span></div>
       </div>
-      <div class="ph hero" data-file="images/portfolio/milio-hero.jpg"><img src="images/portfolio/milio-hero.jpg" alt="" onerror="this.remove()"></div>
+      <div class="ph hero" data-file="images/portfolio/milio-hero.jpg"><img src="images/portfolio/milio-hero.jpg" alt="" onerror="imgFallback(this)"></div>
     </div>
     <div class="thumbs">
-      <div class="ph" data-file="images/portfolio/milio-1.jpg"><img src="images/portfolio/milio-1.jpg" alt="" onerror="this.remove()"></div>
-      <div class="ph" data-file="images/portfolio/milio-2.jpg"><img src="images/portfolio/milio-2.jpg" alt="" onerror="this.remove()"></div>
-      <div class="ph" data-file="images/portfolio/milio-3.jpg"><img src="images/portfolio/milio-3.jpg" alt="" onerror="this.remove()"></div>
+      <div class="ph" data-file="images/portfolio/milio-1.jpg"><img src="images/portfolio/milio-1.jpg" alt="" onerror="imgFallback(this)"></div>
+      <div class="ph" data-file="images/portfolio/milio-2.jpg"><img src="images/portfolio/milio-2.jpg" alt="" onerror="imgFallback(this)"></div>
+      <div class="ph" data-file="images/portfolio/milio-3.jpg"><img src="images/portfolio/milio-3.jpg" alt="" onerror="imgFallback(this)"></div>
     </div>
   </div>
 </section>
@@ -345,7 +365,7 @@
     <div class="top">
       <div>
         <div class="brandrow">
-          <div class="bl"><img src="images/logos/shadawi.png" alt="" onerror="this.remove()"><span>Shadawi Café</span></div>
+          <div class="bl"><img src="images/logos/shadawi.png" alt="" onerror="imgFallback(this)"><span>Shadawi Café</span></div>
         </div>
         <h3>Shadawi Café</h3>
         <!-- عدّل نوع الشغل والوصف والتاقات -->
@@ -353,12 +373,12 @@
         <p>تصوير المنتجات والمكان وصناعة محتوى للحساب.</p>
         <div class="tags"><span>تصوير منتجات</span><span>ريلز</span></div>
       </div>
-      <div class="ph hero" data-file="images/portfolio/shadawi-hero.jpg"><img src="images/portfolio/shadawi-hero.jpg" alt="" onerror="this.remove()"></div>
+      <div class="ph hero" data-file="images/portfolio/shadawi-hero.jpg"><img src="images/portfolio/shadawi-hero.jpg" alt="" onerror="imgFallback(this)"></div>
     </div>
     <div class="thumbs">
-      <div class="ph" data-file="images/portfolio/shadawi-1.jpg"><img src="images/portfolio/shadawi-1.jpg" alt="" onerror="this.remove()"></div>
-      <div class="ph" data-file="images/portfolio/shadawi-2.jpg"><img src="images/portfolio/shadawi-2.jpg" alt="" onerror="this.remove()"></div>
-      <div class="ph" data-file="images/portfolio/shadawi-3.jpg"><img src="images/portfolio/shadawi-3.jpg" alt="" onerror="this.remove()"></div>
+      <div class="ph" data-file="images/portfolio/shadawi-1.jpg"><img src="images/portfolio/shadawi-1.jpg" alt="" onerror="imgFallback(this)"></div>
+      <div class="ph" data-file="images/portfolio/shadawi-2.jpg"><img src="images/portfolio/shadawi-2.jpg" alt="" onerror="imgFallback(this)"></div>
+      <div class="ph" data-file="images/portfolio/shadawi-3.jpg"><img src="images/portfolio/shadawi-3.jpg" alt="" onerror="imgFallback(this)"></div>
     </div>
   </div>
 </section>
