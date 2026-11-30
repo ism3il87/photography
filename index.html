@@ -115,6 +115,18 @@
   .btn:hover{filter:brightness(1.1);border-color:var(--accent)}
   .foot{color:#6b645c;font-size:.8rem;margin-top:50px;direction:ltr}
 
+  /* ===== الريلز ===== */
+  .reels{padding:80px 0;border-top:1px solid var(--line)}
+  .reels .sub{color:var(--muted);margin:10px 0 40px}
+  .reel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+  .reel{background:#1b1918;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .reel .frame{position:relative;aspect-ratio:9/16;background:#000}
+  .reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .reel .info{padding:10px 14px 12px}
+  .reel .info b{display:block;color:#fff;font-weight:700}
+  .reel .info span{color:var(--muted);font-size:.85rem}
+  .reel-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+
   @media (max-width:820px){
     .about .grid,.project .top{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr 1fr}
@@ -195,7 +207,7 @@
       <div class="logo"><img src="images/logos/wokster.png" alt="Wokster" onerror="this.remove()"><span>Wokster</span></div>
       <div class="logo"><img src="images/logos/milio.png" alt="Milio Bakery" onerror="this.remove()"><span>Milio Bakery</span></div>
       <div class="logo"><img src="images/logos/shadawi.png" alt="Shadawi Café" onerror="this.remove()"><span>Shadawi Café</span></div>
-      <div class="logo"><img src="images/logos/guzel.png" alt="Güzel" onerror="this.remove()"><span>Güzel</span></div>
+      <div class="logo"><img src="images/logos/client6.png" alt="" onerror="this.remove()"><span>+ عميل</span></div>
     </div>
   </div>
 </section>
@@ -362,6 +374,42 @@
     </div>
   </div>
 </section>
+
+<!-- ============ الريلز (Vimeo) ============ -->
+<section class="dark reels" id="reels">
+  <div class="page">
+    <h2 class="sec-title"><small>REELS</small>ريلز</h2>
+    <p class="sub">مختارات من الريلز والإعلانات اللي صورتها ومنتجتها</p>
+    <div class="reel-grid" id="reel-grid"></div>
+  </div>
+</section>
+<script>
+  /* ===== أضف الريلز هنا =====
+     id     = الرقم اللي في آخر رابط الفيديو على Vimeo  (vimeo.com/123456789 ← 123456789)
+     h      = لو الفيديو Unlisted، رابطه يكون vimeo.com/123456789/abcdef1234 ← حط abcdef1234 هنا. غير كذا خلّه ""
+     client = اسم العميل      title = وصف قصير
+     لإضافة ريل: انسخ سطر كامل والصقه تحته وعدّل قيمه. الأسطر اللي رقمها 000000000 ما تظهر. */
+  const reels = [
+    { id: "000000000", h: "", client: "Délice",   title: "ريل منتجات" },
+    { id: "000000000", h: "", client: "Speranza", title: "ريل أجواء المكان" },
+  ];
+
+  (function(){
+    const grid = document.getElementById('reel-grid');
+    const list = reels.filter(r => r.id && r.id !== "000000000");
+    if (!list.length) { grid.innerHTML = '<div class="reel-empty">قريبًا</div>'; return; }
+    list.forEach(r => {
+      const src = `https://player.vimeo.com/video/${r.id}?${r.h ? 'h=' + r.h + '&' : ''}title=0&byline=0&portrait=0&dnt=1`;
+      const el = document.createElement('div');
+      el.className = 'reel';
+      el.innerHTML = `<div class="frame"><iframe src="${src}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div><div class="info"><b></b><span></span></div>`;
+      el.querySelector('b').textContent = r.client || '';
+      el.querySelector('span').textContent = r.title || '';
+      el.querySelector('iframe').title = (r.client || '') + ' ' + (r.title || '');
+      grid.appendChild(el);
+    });
+  })();
+</script>
 
 <!-- ============ كيف أشتغل ============ -->
 <section class="process">
