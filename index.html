@@ -122,7 +122,8 @@
   /* ===== الريلز ===== */
   .reels{padding:80px 0;border-top:1px solid var(--line)}
   .reels .sub{color:var(--muted);margin:10px 0 40px}
-  .reel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+  .reel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:820px){.reel-grid{grid-template-columns:1fr 1fr;gap:12px}}
   .reel{background:#1b1918;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
   .reel .frame{position:relative;aspect-ratio:9/16;background:#000}
   .reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -208,8 +209,8 @@
         <div class="contacts">
           <a href="https://instagram.com/ism3il87" target="_blank" rel="noopener"><i>IG</i>ism3il87</a>
           <a href="https://pinterest.com/imgrashi" target="_blank" rel="noopener"><i>P</i>imgrashi</a>
-          <!-- عدّل الرقم والإيميل ثم احذف علامات التعليق
-          <a href="https://wa.me/9665XXXXXXXX"><i>W</i>+966 5X XXX XXXX</a>
+          <a href="https://wa.me/966547146016" target="_blank" rel="noopener"><i>W</i>054 714 6016</a>
+          <!-- الإيميل: اكتب إيميلك بدل you@email.com واحذف علامات التعليق
           <a href="mailto:you@email.com"><i>@</i>you@email.com</a>
           -->
         </div>
@@ -417,8 +418,12 @@
      client = اسم العميل      title = وصف قصير
      لإضافة ريل: انسخ سطر كامل والصقه تحته وعدّل قيمه. الأسطر اللي رقمها 000000000 ما تظهر. */
   const reels = [
-    { id: "000000000", h: "", client: "Délice",   title: "ريل منتجات" },
-    { id: "000000000", h: "", client: "Speranza", title: "ريل أجواء المكان" },
+    { id: "1197982249", h: "", client: "كوكيان",           title: "" },
+    { id: "1198530791", h: "", client: "relusious.events", title: "" },
+    { id: "1251437267", h: "", client: "مطعم زيافت",        title: "" },
+    { id: "1251438617", h: "", client: "Super Doom Event",  title: "" },
+    { id: "1251440878", h: "", client: "الشيف إياد",        title: "" },
+    { id: "1251441606", h: "", client: "Délice Bakery",     title: "" },
   ];
 
   (function(){
@@ -431,7 +436,7 @@
       el.className = 'reel';
       el.innerHTML = `<div class="frame"><iframe src="${src}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div><div class="info"><b></b><span></span></div>`;
       el.querySelector('b').textContent = r.client || '';
-      el.querySelector('span').textContent = r.title || '';
+      el.querySelector('span').textContent = r.title || ''; if(!r.title) el.querySelector('span').remove();
       el.querySelector('iframe').title = (r.client || '') + ' ' + (r.title || '');
       grid.appendChild(el);
     });
@@ -459,7 +464,7 @@
     <p>عندك مكان أو منتج تبغى تحكي قصته؟ تواصل معي وأرسل لك عرض سعر يناسب مشروعك.</p>
     <div class="cta">
       <a class="btn main" href="https://instagram.com/ism3il87" target="_blank" rel="noopener">راسلني على إنستقرام</a>
-      <!-- <a class="btn" href="https://wa.me/9665XXXXXXXX">واتساب</a> -->
+      <a class="btn" href="https://wa.me/966547146016" target="_blank" rel="noopener">واتساب</a>
     </div>
     <div class="foot" dir="rtl">المصور إسماعيل · بورتفوليو 2026</div>
   </div>
